@@ -1,0 +1,104 @@
+version: v0.4
+project:
+  name: The sharp three-toss adaptivity gap for two coins with identical marginals
+  description: >-
+    Two hypotheses give the same marginal distribution to each of two coin biases
+    but may couple the biases differently. The pair is sampled once and held
+    fixed for three conditionally independent tosses. For finitely supported
+    rational laws on rational biases in [1/4, 3/4], a single fixed schedule
+    achieves at least four fifths of the transcript total variation of every
+    deterministic adaptive policy. A pair of laws on a three-by-three grid
+    attains the bound with fixed optimum 1/128 and adaptive optimum 5/512.
+  authors: [Irek]
+  responsible_maintainers: [Irek]
+  license: MIT
+sources:
+  - title: An unbounded adaptivity gap for two coins with identical marginals
+    authors: [Irek]
+    type: paper
+    id: Irek, working paper, 17 December 2026
+    location: Section 2, Proposition 1, three-toss case
+    relationship: adapts
+    note: >-
+      The statement and extremizing grid come from this working paper.
+      This proof works with integer-scaled rational laws and deterministic
+      policies. It uses a four-term inequality for the upper bound.
+  - title: How large is the adaptivity gap for two-coin mixtures with identical marginals?
+    authors: [Shannon Morris]
+    id: https://mathoverflow.net/questions/515367
+    type: web discussion
+    relationship: background
+    location: MathOverflow question 515367
+    note: >-
+      Source of the experiment and the comparison criterion. The question
+      concerns asymptotic growth. This development covers three tosses only.
+related_formalizations:
+  - id: Irek, signed three-toss moment lemmas, Lean 4.19.0, December 2026
+    relationship: builds-on
+    note: >-
+      Adapts earlier author material on the moment expansion, continuation
+      scores and the four-term bound. The present proof connects them to
+      transcript masses for either starting coin and checks the grid optima
+      from the two probability laws.
+classification:
+  arxiv: [math.ST, math.PR]
+  msc2020: ["62L05", "62F03"]
+status:
+  scope: >-
+    Exact unnormalized transcript scores for valid finite rational inputs
+    and deterministic three-toss trees. Challenge contains two intentional
+    statement placeholders. Both corresponding solution proofs are complete.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ThreeTosses.upper
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: ThreeTosses.sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Adaptation of earlier Lean lemmas, formulation of transcript scores,
+        proof construction, documentation and exact Python enumeration.
+        Lean 4.37.0-rc2 with Std and the local Lake Comparator.
+  notes: >-
+    AI was heavily used in the development of this formalization. Irek provided
+    the underlying working paper and research direction. The source work also
+    used substantial AI assistance. Earlier tool versions are not fully recorded.
+fidelity:
+  divergences: >-
+    The theorem quantifies over an integer representation of finite rational
+    laws and biases. The proof uses a common positive scale for total variation.
+    Interpreting the scale as normalized probabilities is explained in the README.
+    Real-valued inputs, randomized policies, the two-toss case and varying
+    horizons are outside this formalization.
+review:
+  status: unchecked
+  notes: >-
+    Local proof checking and a separate exact enumeration of the witness
+    have been performed. No independent human review of this version is claimed.
+    The enumeration checks the example only. Novelty has not been assessed.
+alignment:
+  namespace: ThreeTosses
+  statements:
+    - source: Proposition 1, three-toss upper bound
+      lean: ThreeTosses.upper
+      module: Solution
+      status: proved
+      note: Finite rational model with deterministic policies.
+    - source: Proposition 1, three-toss equality case
+      lean: ThreeTosses.sharp
+      module: Solution
+      status: proved
+      note: Exact witness evaluated using the eight outcome paths.
