@@ -72,6 +72,10 @@ lake comparator --paranoid
 
 [Challenge.lean](Challenge.lean) has two deliberate `sorry` placeholders for the statements to be compared. [Solution.lean](Solution.lean) contains their complete proofs. [comparator.json](comparator.json) allows only `propext`, `Classical.choice` and `Quot.sound`.
 
+## A different question about the same coins
+
+Can one strategy reproduce the observations of every other strategy? In [a separate working example](https://github.com/yavkanade/experiment-witnesses/tree/main/examples/three_tosses), two changes to the joint laws give all 128 strategies identical scores across the two versions at equal odds. Their answers to the simulation question differ. The linked example is checked in Python and falls outside the Lean statements here.
+
 ## Sources and scope
 
 The model and comparison criterion come from Shannon Morris's [MathOverflow question 515367](https://mathoverflow.net/questions/515367). Its asymptotic question lies outside this project. The three-toss result and witness adapt Proposition 1 of Irek's working paper *An unbounded adaptivity gap for two coins with identical marginals* (17 December 2026). This development builds on the author's earlier Lean lemmas for signed moments and connects them to transcript weights and policy choices. The working paper and earlier lemmas are identified here by author and version. No claim of novelty or independent human review is made.
